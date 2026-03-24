@@ -1,0 +1,41 @@
+### 1. Регистрация Студента
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "student_ivan",
+  "password": "password123",
+  "role": "STUDENT"
+}
+
+### 2. Регистрация Ментора
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "mentor_elena",
+  "password": "super_password",
+  "role": "MENTOR"
+}
+
+### 3. Студент отправляет домашку (Убедись, что ID студента правильный, скорее всего он = 1)
+POST http://localhost:8080/api/homeworks/submit
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "title": "Настройка Spring Boot",
+  "githubUrl": "https://github.com/student/hw1"
+}
+
+### 4. Ментор смотрит непроверенные домашки
+GET http://localhost:8080/api/homeworks/pending
+
+### 5. Ментор проверяет домашку (Убедись, что ID домашки правильный, скорее всего он = 1)
+PUT http://localhost:8080/api/homeworks/1/check
+Content-Type: application/json
+
+{
+  "newStatus": "APPROVED",
+  "comment": "Отличная работа! Код чистый, всё по PEP8... ой, то есть по Java Code Conventions :)"
+}
