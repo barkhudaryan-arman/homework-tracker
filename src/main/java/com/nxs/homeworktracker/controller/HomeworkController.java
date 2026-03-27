@@ -42,4 +42,9 @@ public class HomeworkController {
         );
         return ResponseEntity.ok(checkedHomework);
     }
+    @GetMapping("/stats")
+    public ResponseEntity<String> getStats() {
+        Integer count = homeworkService.getApprovedHomeworksCount();
+        return ResponseEntity.ok("Количество проверенных работ: " + count);
+    }
 }

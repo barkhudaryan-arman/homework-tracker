@@ -6,6 +6,7 @@ import com.nxs.homeworktracker.repository.HomeworkRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class HomeworkService {
 
     private final HomeworkRepository homeworkRepository;
     private final UserService userService;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional
     public Homework submitHomework(Long studentId, String title, String githubUrl){
@@ -41,5 +43,10 @@ public class HomeworkService {
         homework.setMentorComment(comment);
 
         return homeworkRepository.save(homework);
+    }
+
+    public Integer getApprovedHomeworksCount(){
+        String sql = "SELECT COUNT(*) FROM homework WHERE status = 'APPROVED'";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
     }
 }

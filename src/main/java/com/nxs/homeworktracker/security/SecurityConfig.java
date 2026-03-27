@@ -29,6 +29,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/homeworks/submit").hasRole("STUDENT")
                         .requestMatchers(HttpMethod.GET, "/api/homeworks/pending").hasRole("MENTOR")
                         .requestMatchers(HttpMethod.PUT, "/api/homeworks/check").hasRole("MENTOR")
+                        .requestMatchers(HttpMethod.GET, "/api/homeworks/stats").hasRole("MENTOR")
                         .anyRequest().authenticated()
                 ).httpBasic(Customizer.withDefaults());
 

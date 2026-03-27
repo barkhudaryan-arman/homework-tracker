@@ -49,6 +49,10 @@ PUT http://localhost:8080/api/homeworks/1/check
 Content-Type: application/json
 Authorization: Basic mentor_v2 super_password
 
+### 7. Ментор смотрит статистику (Spring JDBC)
+GET http://localhost:8080/api/homeworks/stats
+Authorization: Basic mentor_v2 super_password
+
 {
   "newStatus": "APPROVED",
   "comment": "Отличная работа с Security! Всё безопасно."
