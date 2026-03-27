@@ -4,6 +4,7 @@ import com.nxs.homeworktracker.entity.Role;
 import com.nxs.homeworktracker.entity.User;
 import com.nxs.homeworktracker.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public User registerUser(String username, String password, Role role) {
         if (userRepository.findByUsername(username).isPresent()) {
@@ -19,7 +21,7 @@ public class UserService {
 
         User user = new User();
         user.setUsername(username);
-        user.setPassword(password);
+        user.setPassword(passwordEncoder.encode(password));
         user.setRole(role);
 
         return userRepository.save(user);

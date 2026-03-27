@@ -3,7 +3,7 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-  "username": "student_ivan",
+  "username": "student_v2",
   "password": "password123",
   "role": "STUDENT"
 }
@@ -13,29 +13,43 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-  "username": "mentor_elena",
+  "username": "mentor_v2",
   "password": "super_password",
   "role": "MENTOR"
 }
 
-### 3. Студент отправляет домашку (Убедись, что ID студента правильный, скорее всего он = 1)
+### --- ТЕСТИРОВАНИЕ АВТОРИЗАЦИИ ---
+
+### 3. Студент отправляет домашку (Успешно)
+# Мы передаем логин и пароль студента. Спринг сам поймет, что это STUDENT и пустит его.
 POST http://localhost:8080/api/homeworks/submit
 Content-Type: application/json
+Authorization: Basic student_v2 password123
 
 {
-  "studentId": 1,
-  "title": "Настройка Spring Boot",
-  "githubUrl": "https://github.com/student/hw1"
+  "studentId": 3,
+  "title": "Настройка Spring Security",
+  "githubUrl": "https://github.com/student/hw2"
 }
 
-### 4. Ментор смотрит непроверенные домашки
-GET http://localhost:8080/api/homeworks/pending
 
-### 5. Ментор проверяет домашку (Убедись, что ID домашки правильный, скорее всего он = 1)
+
+### 4. Студент пытается посмотреть все домашки (ОШИБКА 403 Forbidden)
+GET http://localhost:8080/api/homeworks/pending
+Authorization: Basic student_v2 password123
+
+
+### 5. Ментор смотрит непроверенные домашки (Успешно)
+GET http://localhost:8080/api/homeworks/pending
+Authorization: Basic mentor_v2 super_password
+
+
+### 6. Ментор проверяет домашку (Успешно)
 PUT http://localhost:8080/api/homeworks/1/check
 Content-Type: application/json
+Authorization: Basic mentor_v2 super_password
 
 {
   "newStatus": "APPROVED",
-  "comment": "Отличная работа! Код чистый, всё по PEP8... ой, то есть по Java Code Conventions :)"
+  "comment": "Отличная работа с Security! Всё безопасно."
 }
